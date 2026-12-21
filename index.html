@@ -78,7 +78,7 @@
           </span>
           <span class="text-xs text-slate-500 font-medium">2 ท่าน • 6 วัน 5 คืน</span>
           <span id="header-version-badge" onclick="openShareModal()" class="cursor-pointer inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition-colors">
-            v2.4
+            v2.6
           </span>
         </div>
         <h1 class="text-lg font-bold text-slate-900 tracking-tight mt-0.5">
@@ -109,7 +109,7 @@
       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
         <div>
           <div class="text-[11px] font-semibold text-slate-500">เวอร์ชันโปรแกรมปัจจุบัน</div>
-          <div class="text-xs font-bold text-slate-900 mt-0.5"><span id="modal-app-version" class="font-mono text-sky-700">v2.4</span> • <span id="modal-app-updated" class="font-normal text-slate-600">อัปเดต 20 ธ.ค. 2026</span></div>
+          <div class="text-xs font-bold text-slate-900 mt-0.5"><span id="modal-app-version" class="font-mono text-sky-700">v2.6</span> • <span id="modal-app-updated" class="font-normal text-slate-600">อัปเดต 21 ธ.ค. 2026</span></div>
         </div>
         <button onclick="forceReloadApp()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-semibold flex items-center gap-1">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
@@ -181,200 +181,6 @@
 
       <div id="timeline-container" class="space-y-3">
         <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: BUDGET & WALLETS (งบ 40,000 บาท & กระเป๋าเงิน) ==================== -->
-    <section id="view-budget" class="hidden space-y-4">
-      <!-- Master 40,000 THB Overview Card -->
-      <div class="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white rounded-2xl p-5 shadow-md">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-emerald-200">Total On-Site Budget</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white">ไม่รวมรถไฟความเร็วสูง</span>
-        </div>
-        <div class="mt-1 flex items-baseline gap-2">
-          <span class="text-3xl font-bold tracking-tight">40,000</span>
-          <span class="text-sm text-emerald-200 font-medium">บาท (สำหรับ 2 ท่าน)</span>
-        </div>
-
-        <!-- Visual Split Bar -->
-        <div class="mt-4">
-          <div class="flex justify-between text-xs mb-1.5">
-            <span class="text-emerald-200 font-medium">3 หมวดหลัก (60% = 24,000฿)</span>
-            <span class="text-amber-200 font-medium">ช้อปปิ้ง/สำรอง (40% = 16,000฿)</span>
-          </div>
-          <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden flex">
-            <div class="bg-sky-400 h-full" style="width: 35%" title="ค่ากิน 35%"></div>
-            <div class="bg-indigo-400 h-full" style="width: 20%" title="ค่าเดินทาง 20%"></div>
-            <div class="bg-rose-400 h-full" style="width: 5%" title="ค่าทำบุญ 5%"></div>
-            <div class="bg-amber-400 h-full" style="width: 40%" title="ช้อปปิ้ง/สำรอง 40%"></div>
-          </div>
-          <div class="flex flex-wrap gap-3 mt-2.5 text-[11px] text-slate-200">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>กิน 35% (14,000฿)</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>เดินทาง 20% (8,000฿)</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>ทำบุญ 5% (2,000฿)</span>
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>ช้อปปิ้ง 40% (16,000฿)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Budget vs Target Ceiling Comparison -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-500"></i>
-            Budget ที่แลกไว้ vs เส้นเตือน (ห้ามใช้เกิน)
-          </h2>
-        </div>
-        <p class="text-xs text-slate-500 leading-relaxed">
-          เราแลกเงินเตรียมไว้ตามช่อง <b>Budget (24,000฿)</b> เพื่อให้มี Buffer เผื่อฉุกเฉิน แต่หน้างานให้คุมตามช่อง <b>เส้นเตือน (20,000฿)</b> เพื่อไม่ให้บานปลายครับ
-        </p>
-
-        <div class="space-y-2.5">
-          <!-- Food Card -->
-          <div class="p-3 rounded-xl bg-sky-50/60 border border-sky-100">
-            <div class="flex justify-between items-start">
-              <div>
-                <span class="text-xs font-bold text-sky-900">1. ค่ากิน (6 วัน • รวมดิสนีย์ + ติ่มซำ + ร้านดัง)</span>
-                <div class="text-[11px] text-slate-500 mt-0.5">สัดส่วน 35% ของงบทั้งหมด</div>
-              </div>
-              <div class="text-right">
-                <div class="text-xs font-bold text-sky-700">Budget: 14,000฿</div>
-                <div class="text-[11px] font-semibold text-rose-600">เส้นเตือน: ไม่เกิน 12,000฿</div>
-              </div>
-            </div>
-            <div class="mt-2 pt-2 border-t border-sky-100 flex flex-wrap gap-1.5 text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">เงินสด: <b>700 HKD</b></span>
-              <span class="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">YouTrip: <b>1,100 CNY</b></span>
-              <span class="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">YouTrip: <b>1,250 HKD</b></span>
-            </div>
-          </div>
-
-          <!-- Travel Card -->
-          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100">
-            <div class="flex justify-between items-start">
-              <div>
-                <span class="text-xs font-bold text-indigo-900">2. ค่าเดินทาง + ฝากกระเป๋า (ไม่รวม HSR)</span>
-                <div class="text-[11px] text-slate-500 mt-0.5">สัดส่วน 20% ของงบทั้งหมด</div>
-              </div>
-              <div class="text-right">
-                <div class="text-xs font-bold text-indigo-700">Budget: 8,000฿</div>
-                <div class="text-[11px] font-semibold text-rose-600">เส้นเตือน: ไม่เกิน 6,500฿</div>
-              </div>
-            </div>
-            <div class="mt-2 pt-2 border-t border-indigo-100 flex flex-wrap gap-1.5 text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">เงินสด: <b>1,050 HKD</b></span>
-              <span class="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">YouTrip: <b>340 CNY</b></span>
-              <span class="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">Octopus 2 ใบ: <b>400 HKD</b></span>
-            </div>
-          </div>
-
-          <!-- Merit Card -->
-          <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-100">
-            <div class="flex justify-between items-start">
-              <div>
-                <span class="text-xs font-bold text-rose-900">3. ค่าทำบุญ (5 วัดในฮ่องกง)</span>
-                <div class="text-[11px] text-slate-500 mt-0.5">สัดส่วน 5% ของงบทั้งหมด</div>
-              </div>
-              <div class="text-right">
-                <div class="text-xs font-bold text-rose-700">Budget: 2,000฿</div>
-                <div class="text-[11px] font-semibold text-rose-600">เส้นเตือน: ไม่เกิน 1,500฿</div>
-              </div>
-            </div>
-            <div class="mt-2 pt-2 border-t border-rose-100 flex flex-wrap gap-1.5 text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">เงินสด: <b>460 HKD</b></span>
-            </div>
-          </div>
-
-          <!-- Shopping Card -->
-          <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-100">
-            <div class="flex justify-between items-center">
-              <div>
-                <span class="text-xs font-bold text-amber-900">4. งบช้อปปิ้ง / ของฝาก / สำรองฉุกเฉิน</span>
-                <div class="text-[11px] text-slate-500 mt-0.5">เก็บเป็นเงินบาทใน YouTrip แยกต่างหาก</div>
-              </div>
-              <div class="text-right">
-                <div class="text-xs font-bold text-amber-700">เหลือ 16,000฿</div>
-                <div class="text-[11px] text-slate-500">40% ของงบ</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Wallet Exchange Checklist (Interactive) -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-3">
-        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-          <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i>
-          เช็กลิสต์เตรียมเงินเข้ากระเป๋า (แตะติ๊กเมื่อทำแล้ว)
-        </h2>
-        <div id="wallet-checklist" class="space-y-2">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- Live Expense Tracker (Optional quick log) -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <i data-lucide="calculator" class="w-4 h-4 text-sky-600"></i>
-            จดบันทึกจ่ายจริงหน้างาน & หักงบอัตโนมัติ
-          </h2>
-          <button onclick="clearExpenses()" class="text-[11px] text-slate-400 hover:text-rose-600">ล้างข้อมูล</button>
-        </div>
-
-        <form id="expense-form" onsubmit="addExpense(event)" class="space-y-2">
-          <div class="grid grid-cols-12 gap-2">
-            <input type="text" id="exp-title" placeholder="เช่น ค่าอาหารเชฟเฟย, แท็กซี่..." required
-              class="col-span-7 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500" />
-            <select id="exp-category" class="col-span-5 px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-sky-500 font-medium text-slate-700">
-              <option value="food">🍜 ค่ากิน (งบ 14,000฿)</option>
-              <option value="travel">🚇 เดินทาง (งบ 8,000฿)</option>
-              <option value="merit">🙏 ทำบุญ (งบ 2,000฿)</option>
-              <option value="shopping">🛍️ ช้อปปิ้ง (งบ 16,000฿)</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-12 gap-2">
-            <input type="number" step="0.01" id="exp-amount" placeholder="จำนวนเงินที่จ่ายจริง" required
-              class="col-span-7 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500" />
-            <select id="exp-currency" class="col-span-3 px-2 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-sky-500 font-semibold">
-              <option value="CNY">CNY</option>
-              <option value="HKD">HKD</option>
-              <option value="THB">THB</option>
-            </select>
-            <button type="submit" class="col-span-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center py-2">
-              บันทึก
-            </button>
-          </div>
-        </form>
-
-        <!-- Overall & Category Net Remaining Dashboard -->
-        <div class="p-3.5 rounded-xl bg-slate-900 text-white space-y-2.5">
-          <div class="flex items-center justify-between text-xs border-b border-white/15 pb-2">
-            <span class="text-slate-300">งบตั้งต้นทั้งหมด:</span>
-            <span class="font-bold text-white">40,000 บาท</span>
-          </div>
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-300">ใช้จ่ายสะสมแล้ว:</span>
-            <span id="expense-total-thb" class="font-bold text-rose-400">-0 บาท</span>
-          </div>
-          <div class="flex items-center justify-between pt-1 border-t border-white/15">
-            <span class="text-xs font-semibold text-emerald-300">งบคงเหลือสุทธิตอนนี้:</span>
-            <span id="expense-remaining-thb" class="text-lg font-bold text-emerald-400">40,000 บาท</span>
-          </div>
-          <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
-            <div id="expense-remaining-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 100%"></div>
-          </div>
-
-          <!-- Per-Category Remaining Breakdown -->
-          <div id="category-remaining-grid" class="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <div id="expense-list" class="space-y-1.5 max-h-56 overflow-y-auto">
-          <!-- Populated by JS -->
-        </div>
       </div>
     </section>
 
@@ -604,8 +410,8 @@
 
   <script>
     // ==================== APP VERSION ====================
-    const APP_VERSION = 'v2.4';
-    const APP_UPDATED_AT = '20 ธ.ค. 2026';
+    const APP_VERSION = 'v2.6';
+    const APP_UPDATED_AT = '21 ธ.ค. 2026';
 
     // ==================== TRIP DATA ====================
     const CNY_RATE = 5.072664;
@@ -734,8 +540,8 @@
         day: 4,
         date: "อา. 27 ธ.ค.",
         city: "เซินเจิ้น ➔ ฮ่องกง",
-        title: "รถไฟ 06:45 น. • ถ่ายรูป 08:00 น. • ไหว้พระ 5 วัด (แยกเวลา+งบทำบุญ) • เข้าพักดิสนีย์",
-        highlight: "ออกจากเซินเจิ้นเช้าตรู่ ถึงฮ่องกง 07:00 น. ฝากกระเป๋า ถ่ายรูป 08:00–09:00 น. และเรียงคิวไหว้พระ 5 วัด",
+        title: "รถไฟ 06:45 น. • ถ่ายรูป 08:00 น. • ไหว้พระ 5 วัด • เพนนินซูลา • เข้าพักดิสนีย์",
+        highlight: "ออกจากเซินเจิ้นเช้าตรู่ ถึงฮ่องกง 07:00 น. ฝากกระเป๋า ถ่ายรูป ไหว้พระ 5 วัด และแวะถ่ายรูปโรงแรมเพนนินซูลา",
         estCost: "~60 CNY + ~1,150 HKD (2 คน)",
         steps: [
           {
@@ -812,11 +618,19 @@
           },
           {
             time: "17:00 – 19:15",
-            place: "Jenny Bakery • ห่านย่าง Ki'son • เดินเล่น Avenue of Stars",
+            place: "Jenny Bakery • ห่านย่าง Ki'son • โรงแรมเพนนินซูลา (The Peninsula) • Avenue of Stars",
             type: "food",
             cost: "ห่านย่าง ~170 HKD + MTR ~24 HKD (2 คน)",
-            transit: "นั่ง MTR จาก Che Kung Temple มาลงสถานี East Tsim Sha Tsui / Tsim Sha Tsui ทางออก D1/N5 แวะซื้อคุกกี้ที่ตึก Mirador Mansion แล้วเดิน 3 นาทีไปทานข้าวหน้าห่านย่างร้าน Ki'son Roasted Goose (40 Carnarvon Rd) ต่อด้วยเดินชมวิวอ่าว Victoria Harbour",
-            tip: "Ki'son Roasted Goose เป็นข้าวหน้าห่านย่าง/หมูแดง/หมูกรอบสูตรกวางตุ้ง ไม่เผ็ด ทานง่ายมาก"
+            transit: "นั่ง MTR จาก Che Kung Temple มาลงสถานี East Tsim Sha Tsui / Tsim Sha Tsui ทางออก D1/N5 แวะซื้อคุกกี้ที่ตึก Mirador Mansion เดิน 3 นาทีไปทานข้าวหน้าห่านย่างร้าน Ki'son Roasted Goose (40 Carnarvon Rd) จากนั้นเดินผ่านหน้าโรงแรม The Peninsula Hong Kong (ทางออก E/L3) ถ่ายรูปไฟคริสต์มาสและตึกคลาสสิก แล้วเดินทะลุไปชมวิวอ่าว Victoria Harbour ที่ Avenue of Stars",
+            tip: "โรงแรมเพนนินซูลาอยู่ติดทางเดินไป Avenue of Stars พอดี ไม่เสียเวลาอ้อมเลย ช่วงเย็นไฟคริสต์มาสหน้าตึกสวยมาก! ส่วน Ki'son Roasted Goose เป็นข้าวหน้าห่านย่าง/หมูแดง/หมูกรอบสูตรกวางตุ้ง ไม่เผ็ด"
+          },
+          {
+            time: "ตัวเลือกเสริม",
+            place: "Kennedy Town (เคนเนดีทาวน์ • จุดถ่ายรูปริมทะเล & คาเฟ่ % Arabica)",
+            type: "shop",
+            cost: "MTR ~24–30 HKD (ไป-กลับจาก Central/TST)",
+            transit: "นั่ง MTR สายสีน้ำเงิน Island Line สุดสายลงสถานี Kennedy Town ทางออก C (เดินขึ้นบันไดไปสนามบาสเกตบอลถ่ายรูปมุมป้ายถนน + ทะเล หรือเดินไปร้าน % Arabica ริมอ่าว)",
+            tip: "ใส่เป็นจุดเสริมเผื่อเวลาเหลือและยังมีแรงเดิน สามารถเลือกแวะหลังถ่ายรูป/ก่อนเช็กอิน หรือแวะช่วงค่ำแทนได้โดยไม่กระทบแผนหลัก"
           },
           {
             time: "19:30 – 20:30",
@@ -832,33 +646,33 @@
         day: 5,
         date: "จ. 28 ธ.ค.",
         city: "ฮ่องกง (Hong Kong)",
-        title: "ตะลุย Hong Kong Disneyland เต็มวัน (หรือเผื่อเข้าเมือง)",
-        highlight: "สนุกเต็มวันในดินแดนดิสนีย์ พร้อมงบอาหารในสวนสนุกและเผื่อค่ารถไฟฟ้าเข้าเมือง",
-        estCost: "~600–800 HKD (2 คน)",
+        title: "วัดพระใหญ่ นองปิง 360 (เช้า) • Hong Kong Disneyland & ดูพลุ Momentous (ค่ำ)",
+        highlight: "ขึ้นกระเช้าไหว้พระใหญ่ช่วงเช้า ใกล้โรงแรมสุดๆ แล้วลุยดิสนีย์แลนด์ยาวจนดูพลุจบ",
+        estCost: "~600–850 HKD + ตั๋วกระเช้า (2 คน)",
         steps: [
           {
-            time: "08:00 – 09:00",
-            place: "มื้อเช้าแบบเร่งด่วน + นั่งรถชัตเติลบัสเข้าสวนสนุก (Hotel Guest Lane)",
-            type: "bus",
-            cost: "รถชัตเติลบัสโรงแรม ฟรี!",
-            transit: "ทานมื้อเช้าที่เตรียมไว้ แล้วขึ้นรถ Disney Resort Shuttle Bus หน้าโรงแรม Disney's Hollywood Hotel ไปลงหน้าประตูทางเข้าสวนสนุก (ใช้เวลา ~5–10 นาที) แสดงซองคีย์การ์ดโรงแรมเพื่อเข้าช่องพิเศษ Hotel Guest Entrance",
-            tip: "เช็กเวลาเปิดสวนสนุกในแอป Hong Kong Disneyland ล่วงหน้า 1 วัน และกดรับ Disney Standby Pass ทันทีที่สแกนตั๋วผ่านประตูเข้าปาร์คแล้ว"
+            time: "08:30 – 11:30",
+            place: "ตัวเลือกช่วงเช้า: วัดพระใหญ่ (Tian Tan Buddha) & กระเช้านองปิง 360 (Ngong Ping 360)",
+            type: "merit",
+            cost: "MTR ~36 HKD + ตั๋วกระเช้า (ไป-กลับ)",
+            transit: "จาก Disney's Hollywood Hotel นั่งชัตเติลบัส ➔ MTR สายดิสนีย์ลง Sunny Bay ➔ ต่อสายสีส้ม Tung Chung Line 1 สถานีลง Tung Chung ทางออก B เดินเข้าสถานีกระเช้า Ngong Ping 360 (อยู่ใกล้โซนดิสนีย์มาก!)",
+            tip: "แนะนำไปเช้าๆ คิวกระเช้าสั้นและอากาศเย็นสบาย ไหว้พระใหญ่ + วัดโป่หลิน เสร็จแล้วนั่งกระเช้าลงกลับมาต่อ MTR เข้า Disneyland ช่วงเที่ยงได้พอดี"
           },
           {
-            time: "12:00 – 19:30",
-            place: "มื้อกลางวัน & มื้อเย็น + ขนม (ใช้ Mobile Food Ordering ในแอปดิสนีย์)",
+            time: "12:00 – 12:30",
+            place: "เดินทางเข้า Hong Kong Disneyland (ช่องพิเศษ Hotel Guest Lane)",
+            type: "bus",
+            cost: "รถชัตเติลบัสโรงแรม ฟรี!",
+            transit: "นั่ง MTR จาก Tung Chung ➔ Sunny Bay ➔ สายดิสนีย์ถึงหน้าประตูสวนสนุก (หรือแวะพักที่โรงแรมแล้วขึ้นชัตเติลบัสฟรี) แสดงซองคีย์การ์ดโรงแรมเข้าช่อง Hotel Guest Entrance",
+            tip: "เช็กเวลาเปิด-ปิดและรอบพลุ Momentous ในแอป Hong Kong Disneyland ล่วงหน้า และกดรับ Disney Standby Pass ทันทีที่เข้าปาร์ค"
+          },
+          {
+            time: "12:30 – 21:00",
+            place: "ตะลุย Disneyland เต็มอิ่ม • มื้อกลางวัน/เย็น • ชมพลุ Momentous ตอนค่ำ",
             type: "food",
             cost: "~600–700 HKD (2 คน)",
             transit: "เปิดแอป Hong Kong Disneyland ➔ เมนู Order Food กดสั่งอาหารล่วงหน้าและตัดบัตร YouTrip / Apple Pay เพื่อเดินไปรับอาหารที่ช่องด่วนไม่ต้องต่อคิว",
-            tip: "แนะนำร้านไม่เผ็ด: Royal Banquet Hall (อาหารนานาชาติ/พาสต้า/ข้าวอบ), Golden Crocus Inn (โซน Frozen), Starliner Diner (เบอร์เกอร์/ไก่ทอด) หากซื้อของช้อปปิ้งแจ้งส่งฟรีกลับโรงแรม Hollywood Hotel ได้ก่อนสวนสนุกปิด 3 ชม."
-          },
-          {
-            time: "ตัวเลือกเพิ่มเติม",
-            place: "เผื่อหมอเฟยอยากนั่งรถไฟฟ้ากลับเข้าเมืองฮ่องกง (ไป-กลับ)",
-            type: "metro",
-            cost: "~100–120 HKD (2 คน)",
-            transit: "ขึ้น MTR สายดิสนีย์ (Disneyland Resort Line) ➔ เปลี่ยนเป็นสายสีส้ม Tung Chung Line ที่สถานี Sunny Bay ➔ เข้าเมืองย่าน Tsim Sha Tsui / Central (ตัดบัตร Octopus ที่เติมไว้แล้ว)",
-            tip: "งบในบัตร Octopus 300 HKD (ใช้จริง 2 คน) ครอบคลุมค่าเดินทางไป-กลับรอบนี้เรียบร้อยแล้ว"
+            tip: "แนะนำร้านไม่เผ็ด: Royal Banquet Hall, Golden Crocus Inn (โซน Frozen), Starliner Diner หากซื้อของช้อปปิ้งแจ้งส่งฟรีกลับโรงแรม Hollywood Hotel ได้ก่อนสวนสนุกปิด 3 ชม."
           }
         ]
       },
@@ -1455,8 +1269,8 @@
         },
         {
           day: 4, date: "Sun 27 Dec", city: "Shenzhen ➔ Hong Kong", estCost: "~60 CNY + ~1,150 HKD",
-          title: "06:45 High-Speed Train • 08:00 Photoshoot • 5 Temples • Disney Hotel",
-          highlight: "Arrive HK West Kowloon at 07:00, drop bags, photoshoot, 5 temples & check in Disney",
+          title: "06:45 High-Speed Train • 08:00 Photoshoot • 5 Temples • The Peninsula • Disney Hotel",
+          highlight: "Arrive HK West Kowloon at 07:00, drop bags, photoshoot, 5 temples, The Peninsula & check in Disney",
           steps: [
             { time: "05:45 – 07:05", place: "RANY Hotel ➔ Futian HSR (06:45) ➔ HK West Kowloon (07:00)", type: "train", cost: "Taxi ~25–40 CNY + HSR Ticket", transit: "DiDi/Taxi to Futian Station at 05:45. Board G5669 (Business Class, Gate 3) at 06:45. Arrive HK West Kowloon at 07:00.", tip: "Use original passports at Manual Lane. Co-location immigration at West Kowloon." },
             { time: "07:15 – 08:00", place: "Taxi to Luggage Storage ➔ Photoshoot Point", type: "taxi", cost: "Taxi ~100–120 HKD + Storage ~130 HKD", transit: "Red taxi from West Kowloon to Central/TST luggage storage before 07:50.", tip: "Prepare small HKD cash notes for taxi and storage." },
@@ -1467,18 +1281,19 @@
             { time: "13:15 – 14:15", place: "Lunch: Local Dim Sum", type: "food", cost: "~220–280 HKD (2 pax)", transit: "Near Hung Hom / Ho Man Tin along MTR Kwun Tong Line.", tip: "Non-spicy Cantonese classics: har gow, siu mai, cheung fun, BBQ pork buns." },
             { time: "14:30 – 15:15", place: "Temple 4: Wong Tai Sin Temple", type: "merit", cost: "Min 20–40 HKD | Rec 60–80 HKD", transit: "MTR Kwun Tong Line to Wong Tai Sin Exit B2.", tip: "Free entry; pray for health and good fortune." },
             { time: "15:40 – 16:30", place: "Temple 5: Che Kung Temple", type: "merit", cost: "Min 80 HKD | Rec 100–120 HKD", transit: "MTR via Kowloon Tong & Tai Wai to Che Kung Temple Exit B.", tip: "Spin the windmill 3 times clockwise and beat the drum 3 times." },
-            { time: "17:00 – 19:15", place: "Jenny Bakery • Ki'son Roasted Goose • Avenue of Stars", type: "food", cost: "~170 HKD + MTR ~24 HKD", transit: "MTR to Tsim Sha Tsui Exit D1/N5. Mirador Mansion (cookies), then Ki'son (40 Carnarvon Rd).", tip: "Great Cantonese roast goose & char siu rice." },
+            { time: "17:00 – 19:15", place: "Jenny Bakery • Ki'son Roasted Goose • The Peninsula Hong Kong • Avenue of Stars", type: "food", cost: "~170 HKD + MTR ~24 HKD", transit: "MTR to Tsim Sha Tsui Exit D1/N5. Mirador Mansion (cookies), Ki'son (40 Carnarvon Rd), photo stop at The Peninsula Hong Kong (Christmas lights), then Avenue of Stars.", tip: "The Peninsula is right along the walk to Avenue of Stars. Great Cantonese roast goose & char siu rice at Ki'son." },
+            { time: "Optional", place: "Kennedy Town (Seaside Photo Spot & % Arabica)", type: "shop", cost: "MTR ~24–30 HKD", transit: "MTR Island Line terminus to Kennedy Town Exit C (basketball court viewpoint & waterfront % Arabica).", tip: "Optional detour if time and energy permit without affecting the main plan." },
             { time: "19:30 – 20:30", place: "Collect Luggage ➔ Disney's Hollywood Hotel", type: "taxi", cost: "Taxi ~240 HKD (or MTR ~50 HKD)", transit: "Direct taxi recommended with 28-inch suitcase, or MTR to Sunny Bay + Disneyland Resort Line + Hotel Shuttle.", tip: "Pick up snacks/drinks for tomorrow morning." }
           ]
         },
         {
-          day: 5, date: "Mon 28 Dec", city: "Hong Kong", estCost: "~600–800 HKD (2 pax)",
-          title: "Full Day at Hong Kong Disneyland",
-          highlight: "Magic all day with Hotel Guest Entrance lane & Mobile Food Ordering",
+          day: 5, date: "Mon 28 Dec", city: "Hong Kong", estCost: "~600–850 HKD + Cable Car",
+          title: "Big Buddha / Ngong Ping 360 (Morning) • Hong Kong Disneyland & Fireworks",
+          highlight: "Easy morning visit to Big Buddha right next to Disney, then stay for Momentous fireworks",
           steps: [
-            { time: "08:00 – 09:00", place: "Quick Breakfast + Free Hotel Shuttle to Park", type: "bus", cost: "Free Shuttle", transit: "Take Disney Resort Shuttle Bus from Hollywood Hotel to park entrance (5–10 min). Use Hotel Guest Entrance lane.", tip: "Show hotel key card jacket at the entrance; grab Standby Pass in the HKDL app." },
-            { time: "12:00 – 19:30", place: "Lunch, Dinner & Snacks inside Disneyland", type: "food", cost: "~600–700 HKD (2 pax)", transit: "Use Mobile Food Ordering in HKDL app to skip queues.", tip: "Recommended: Royal Banquet Hall, Golden Crocus Inn, Starliner Diner. Free shopping delivery back to hotel." },
-            { time: "Optional", place: "Evening MTR Trip to City & Back", type: "metro", cost: "~100–120 HKD (2 pax)", transit: "Disneyland Resort Line ➔ Sunny Bay ➔ Tung Chung Line to TST / Central.", tip: "Covered by Octopus card balance." }
+            { time: "08:30 – 11:30", place: "Morning Optional: Big Buddha (Tian Tan Buddha) & Ngong Ping 360", type: "merit", cost: "MTR ~36 HKD + Cable Car", transit: "MTR Disneyland Resort Line ➔ Sunny Bay ➔ Tung Chung Line (1 stop) Exit B to Ngong Ping 360 Cable Car.", tip: "Very close to Disney's Hollywood Hotel. Visit Po Lin Monastery & Big Buddha before queues build up, then head straight to Disneyland." },
+            { time: "12:00 – 12:30", place: "Enter Hong Kong Disneyland (Hotel Guest Lane)", type: "bus", cost: "Free Hotel Shuttle", transit: "MTR back to Disneyland Resort Station (or free shuttle from hotel). Use Hotel Guest Entrance lane.", tip: "Show hotel key card jacket at the entrance; grab Standby Pass in the HKDL app." },
+            { time: "12:30 – 21:00", place: "Disneyland Attractions, Meals & Momentous Fireworks", type: "food", cost: "~600–700 HKD (2 pax)", transit: "Use Mobile Food Ordering in HKDL app to skip queues.", tip: "Recommended: Royal Banquet Hall, Golden Crocus Inn, Starliner Diner. Stay for evening Momentous fireworks!" }
           ]
         },
         {
@@ -1528,8 +1343,8 @@
         },
         {
           day: 4, date: "12月27日 周日", city: "深圳 ➔ 香港", estCost: "约 60元 + 1,150港币",
-          title: "06:45 高铁赴港 • 08:00 摄影 • 5座寺庙祈福 • 入住迪士尼酒店",
-          highlight: "07:00 抵达香港西九龙，寄存行李、晨间拍摄及参拜5座寺庙",
+          title: "06:45 高铁赴港 • 08:00 摄影 • 5座寺庙祈福 • 半岛酒店 • 入住迪士尼酒店",
+          highlight: "07:00 抵达香港西九龙，寄存行李、晨间拍摄、5座寺庙及半岛酒店打卡",
           steps: [
             { time: "05:45 – 07:05", place: "RANY 酒店 ➔ 福田站 G5669 (06:45) ➔ 香港西九龙 (07:00)", type: "train", cost: "打车约25–40元 + 高铁票", transit: "05:45 打车前往福田站，经3号检票口（商务座通道）乘 G5669 次高铁，07:00 抵达西九龙。", tip: "请走人工通道刷护照原件，于香港西九龙办理“一地两检”。" },
             { time: "07:15 – 08:00", place: "打车寄存行李 ➔ 前往拍摄集合点", type: "taxi", cost: "的士约100–120港币 + 寄存约130港币", transit: "出站乘红的士前往中环/尖沙咀寄存行李（28寸大箱+小箱）。", tip: "提前备好港币零钱支付车费和寄存费。" },
@@ -1540,18 +1355,19 @@
             { time: "13:15 – 14:15", place: "午餐：本地点心 (Dim Sum)", type: "food", cost: "约 220–280 港币 (2人)", transit: "红磡/何文田一带（港铁观塘线沿线）。", tip: "推荐虾饺、烧卖、肠粉、叉烧包。" },
             { time: "14:30 – 15:15", place: "第4站：黄大仙祠 (Wong Tai Sin)", type: "merit", cost: "最低20–40 | 建议60–80港币", transit: "观塘线黄大仙站B2口直达。", tip: "免费入内，祈求健康与姻缘。" },
             { time: "15:40 – 16:30", place: "第5站：车公庙 (Che Kung Temple)", type: "merit", cost: "最低80 | 建议100–120港币", transit: "经九龙塘、大围换乘屯马线至车公庙站B口。", tip: "顺时针转风车3圈、击鼓3次。" },
-            { time: "17:00 – 19:15", place: "珍妮曲奇 • 棋子烧鹅 • 星光大道", type: "food", cost: "约170港币 + 港铁约24港币", transit: "尖沙咀站D1/N5口，美丽都大厦买曲奇后步行至加拿分道40号棋子烧鹅。", tip: "推荐烧鹅叉烧拼饭。" },
+            { time: "17:00 – 19:15", place: "珍妮曲奇 • 棋子烧鹅 • 香港半岛酒店 • 星光大道", type: "food", cost: "约170港币 + 港铁约24港币", transit: "尖沙咀站D1/N5口，美丽都大厦买曲奇后步行至加拿分道40号棋子烧鹅，顺路前往香港半岛酒店门前拍照打卡，再步行至星光大道欣赏夜景。", tip: "半岛酒店位于前往星光大道的顺路位置，圣诞灯光非常漂亮；棋子烧鹅推荐烧鹅叉烧拼饭。" },
+            { time: "备选景点", place: "坚尼地城 (Kennedy Town • 海滨打卡 & % Arabica)", type: "shop", cost: "港铁约 24–30 港币", transit: "港岛线终点站坚尼地城C口（篮球场海景路牌及海滨 % Arabica）。", tip: "如时间充裕可顺路前往，不影响主行程。" },
             { time: "19:30 – 20:30", place: "取回行李 ➔ 入住迪士尼好莱坞酒店", type: "taxi", cost: "的士约240港币", transit: "携28寸行李建议直接打车前往酒店，或乘港铁至欣澳转迪士尼线+免费穿梭巴士。", tip: "顺路买好明早轻食与饮用水。" }
           ]
         },
         {
-          day: 5, date: "12月28日 周一", city: "香港", estCost: "约 600–800 港币 (2人)",
-          title: "香港迪士尼乐园全日游玩",
-          highlight: "使用酒店住客专属入园通道与手机点餐服务",
+          day: 5, date: "12月28日 周一", city: "香港", estCost: "约 600–850 港币 + 缆车",
+          title: "天坛大佛 / 昂坪360（上午）• 香港迪士尼乐园 & 烟花表演（晚间）",
+          highlight: "上午就近游览天坛大佛，中午返回迪士尼乐园游玩至烟花结束",
           steps: [
-            { time: "08:00 – 09:00", place: "早餐 + 免费酒店穿梭巴士入园", type: "bus", cost: "免费穿梭巴士", transit: "从好莱坞酒店乘坐免费巴士至乐园正门（5–10分钟），走酒店住客专属通道。", tip: "出示房卡套优先入园，并在香港迪士尼App领取预约等候卡。" },
-            { time: "12:00 – 19:30", place: "乐园午餐、晚餐及小吃", type: "food", cost: "约 600–700 港币 (2人)", transit: "使用App内手机点餐减少排队时间。", tip: "推荐皇室宴会厅、金鳄鱼餐厅；购物可免费送回酒店。" },
-            { time: "备选行程", place: "晚间乘港铁往返市区", type: "metro", cost: "约 100–120 港币 (2人)", transit: "迪士尼线 ➔ 欣澳换乘东涌线往返尖沙咀/中环。", tip: "可使用八达通余额支付。" }
+            { time: "08:30 – 11:30", place: "上午备选：天坛大佛 & 昂坪360缆车", type: "merit", cost: "港铁约36港币 + 缆车票", transit: "迪士尼线至欣澳换乘东涌线（1站）至东涌站B口乘昂坪360缆车。", tip: "距迪士尼酒店很近，建议一早出发人少景美。" },
+            { time: "12:00 – 12:30", place: "进入香港迪士尼乐园（住客专属通道）", type: "bus", cost: "免费穿梭巴士", transit: "返回迪士尼站（或乘酒店免费巴士），出示房卡套走住客专属通道入园。", tip: "入园后可在香港迪士尼App领取预约等候卡。" },
+            { time: "12:30 – 21:00", place: "乐园游玩、用餐及晚间“星梦光影之旅”烟花表演", type: "food", cost: "约 600–700 港币 (2人)", transit: "使用App内手机点餐减少排队时间。", tip: "推荐皇室宴会厅、金鳄鱼餐厅；购物可免费送回酒店，晚上留下观看烟花。" }
           ]
         },
         {
@@ -1851,251 +1667,6 @@
       renderDayContent();
     }
 
-    // ==================== OUTFITS & PACKING CHECKLIST ====================
-    function updatePackingProgress() {
-      let totalItems = 0;
-      let checkedCount = 0;
-      packingGroupsData.forEach(group => {
-        group.subgroups.forEach(sub => {
-          sub.items.forEach(item => {
-            totalItems++;
-            if (checkedOutfits[item.id]) checkedCount++;
-          });
-        });
-      });
-      const textEl = document.getElementById('packing-progress-text');
-      const barEl = document.getElementById('packing-progress-bar');
-      if (textEl) textEl.textContent = `${checkedCount} / ${totalItems} รายการ`;
-      if (barEl) {
-        const pct = totalItems > 0 ? Math.round((checkedCount / totalItems) * 100) : 0;
-        barEl.style.width = `${pct}%`;
-      }
-    }
-
-    function renderOutfits() {
-      updatePackingProgress();
-      const checklistContainer = document.getElementById('packing-checklist-container');
-      const lookbookContainer = document.getElementById('daily-lookbook-container');
-      const lookbookList = document.getElementById('daily-lookbook-list');
-
-      if (!checklistContainer || !lookbookContainer) return;
-
-      if (currentOutfitFilter === 'daily') {
-        checklistContainer.classList.add('hidden');
-        lookbookContainer.classList.remove('hidden');
-      } else {
-        checklistContainer.classList.remove('hidden');
-        if (currentOutfitFilter === 'all') {
-          lookbookContainer.classList.remove('hidden');
-        } else {
-          lookbookContainer.classList.add('hidden');
-        }
-      }
-
-      const filteredGroups = currentOutfitFilter === 'all'
-        ? packingGroupsData
-        : packingGroupsData.filter(g => g.owner === currentOutfitFilter);
-
-      checklistContainer.innerHTML = filteredGroups.map(group => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-slate-900">${group.title}</h3>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${group.badgeColor} shrink-0">${group.badge}</span>
-          </div>
-          <div class="space-y-3">
-            ${group.subgroups.map(sub => `
-              <div class="space-y-1.5">
-                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">${sub.name}</div>
-                <div class="space-y-1.5">
-                  ${sub.items.map(item => {
-                    const isChecked = !!checkedOutfits[item.id];
-                    return `
-                      <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all ${
-                        isChecked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-50'
-                      }">
-                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleOutfitCheck('${item.id}')"
-                          class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300" />
-                        <div class="flex-1 flex items-center justify-between gap-2">
-                          <span class="text-xs font-medium ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'}">${item.label}</span>
-                          <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-slate-600 border border-slate-200 shrink-0">${item.days}</span>
-                        </div>
-                      </label>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      if (lookbookList) {
-        lookbookList.innerHTML = dailyOutfitLookbookData.map(d => `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-900">${d.day}</span>
-              <span class="text-[10px] font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">${d.theme}</span>
-            </div>
-            <div class="text-slate-700"><b class="text-sky-700">คุณธริช:</b> ${d.tharit}</div>
-            <div class="text-slate-700"><b class="text-rose-700">หมอเฟย:</b> ${d.fei}</div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function filterOutfits(filterKey) {
-      currentOutfitFilter = filterKey;
-      ['all', 'tharit', 'fei', 'onsite', 'daily'].forEach(k => {
-        const btn = document.getElementById(`outfit-filter-${k}`);
-        if (!btn) return;
-        if (k === filterKey) {
-          btn.className = 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white';
-        } else {
-          btn.className = 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200';
-        }
-      });
-      renderOutfits();
-    }
-
-    function toggleOutfitCheck(id) {
-      checkedOutfits[id] = !checkedOutfits[id];
-      renderOutfits();
-      saveCloudState();
-      showToast(checkedOutfits[id] ? 'ติ๊กจัดกระเป๋าแล้ว (ซิงก์ทั้ง 2 เครื่อง)' : 'ยกเลิกการติ๊กแล้ว');
-    }
-
-    // ==================== LIVE EXPENSE TRACKER ====================
-    const TOTAL_TRIP_BUDGET = 40000;
-    const CATEGORY_BUDGETS = {
-      food: { label: 'ค่ากิน', total: 14000, ceiling: 12000, badge: '🍜' },
-      travel: { label: 'เดินทาง', total: 8000, ceiling: 6500, badge: '🚇' },
-      merit: { label: 'ทำบุญ', total: 2000, ceiling: 1500, badge: '🙏' },
-      shopping: { label: 'ช้อปปิ้ง/สำรอง', total: 16000, ceiling: 16000, badge: '🛍️' }
-    };
-
-    function toTHB(amount, currency) {
-      if (currency === 'CNY') return amount * CNY_RATE;
-      if (currency === 'HKD') return amount * HKD_RATE;
-      return amount;
-    }
-
-    function renderExpenses() {
-      const listEl = document.getElementById('expense-list');
-      const totalEl = document.getElementById('expense-total-thb');
-      const remainingEl = document.getElementById('expense-remaining-thb');
-      const remainingBarEl = document.getElementById('expense-remaining-bar');
-      const catGridEl = document.getElementById('category-remaining-grid');
-
-      let totalSpentThb = 0;
-      const spentByCat = { food: 0, travel: 0, merit: 0, shopping: 0 };
-
-      expenses.forEach(e => {
-        const thb = toTHB(e.amount, e.currency);
-        totalSpentThb += thb;
-        const catKey = CATEGORY_BUDGETS[e.category] ? e.category : 'food';
-        spentByCat[catKey] += thb;
-      });
-
-      const spentRounded = Math.round(totalSpentThb);
-      const remainingRounded = TOTAL_TRIP_BUDGET - spentRounded;
-      const pctRemaining = Math.max(0, Math.min(100, (remainingRounded / TOTAL_TRIP_BUDGET) * 100));
-
-      totalEl.textContent = `-${spentRounded.toLocaleString()} บาท`;
-      remainingEl.textContent = `${remainingRounded.toLocaleString()} บาท`;
-
-      if (remainingRounded < 0) {
-        remainingEl.className = 'text-lg font-bold text-rose-400';
-        remainingBarEl.className = 'bg-rose-500 h-full transition-all duration-300';
-      } else if (remainingRounded < 8000) {
-        remainingEl.className = 'text-lg font-bold text-amber-300';
-        remainingBarEl.className = 'bg-amber-400 h-full transition-all duration-300';
-      } else {
-        remainingEl.className = 'text-lg font-bold text-emerald-400';
-        remainingBarEl.className = 'bg-emerald-400 h-full transition-all duration-300';
-      }
-      remainingBarEl.style.width = `${pctRemaining}%`;
-
-      if (catGridEl) {
-        catGridEl.innerHTML = Object.entries(CATEGORY_BUDGETS).map(([key, cfg]) => {
-          const catSpent = Math.round(spentByCat[key] || 0);
-          const catLeft = cfg.total - catSpent;
-          const isOverCeiling = catSpent > cfg.ceiling;
-          return `
-            <div class="p-2 rounded-lg bg-white/10 border border-white/10 flex flex-col justify-between">
-              <div class="flex items-center justify-between text-slate-300">
-                <span>${cfg.badge} ${cfg.label}</span>
-                <span class="text-[10px]">งบ ${cfg.total.toLocaleString()}฿</span>
-              </div>
-              <div class="mt-1 flex items-baseline justify-between">
-                <span class="text-[10px] text-slate-400">ใช้ไป ${catSpent.toLocaleString()}฿</span>
-                <span class="font-bold ${catLeft < 0 ? 'text-rose-400' : isOverCeiling ? 'text-amber-300' : 'text-emerald-300'}">
-                  เหลือ ${catLeft.toLocaleString()}฿
-                </span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      if (expenses.length === 0) {
-        listEl.innerHTML = `<div class="text-center text-[11px] text-slate-400 py-3">ยังไม่มีรายการบันทึก ลองเลือกหมวดหมู่และพิมพ์ยอดที่ใช้จริงด้านบนได้เลย</div>`;
-        return;
-      }
-
-      listEl.innerHTML = expenses.map((e, idx) => {
-        const thbVal = Math.round(toTHB(e.amount, e.currency));
-        const catInfo = CATEGORY_BUDGETS[e.category] || CATEGORY_BUDGETS.food;
-        return `
-          <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 border border-slate-100 text-xs">
-            <div class="truncate pr-2">
-              <span class="mr-1">${catInfo.badge}</span>
-              <span class="font-medium text-slate-800">${e.title}</span>
-              <span class="text-[10px] text-slate-400 ml-1">(${e.amount} ${e.currency})</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="font-semibold text-rose-600">-~${thbVal.toLocaleString()}฿</span>
-              <button onclick="deleteExpense(${idx})" class="text-slate-400 hover:text-rose-500">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function addExpense(event) {
-      event.preventDefault();
-      const title = document.getElementById('exp-title').value.trim();
-      const category = document.getElementById('exp-category').value;
-      const amount = parseFloat(document.getElementById('exp-amount').value);
-      const currency = document.getElementById('exp-currency').value;
-
-      if (!title || isNaN(amount) || amount <= 0) return;
-
-      expenses.unshift({ title, category, amount, currency });
-      saveCloudState();
-
-      document.getElementById('exp-title').value = '';
-      document.getElementById('exp-amount').value = '';
-      renderExpenses();
-      showToast('หักงบและบันทึกรายจ่ายเรียบร้อย!');
-    }
-
-    function deleteExpense(index) {
-      expenses.splice(index, 1);
-      saveCloudState();
-      renderExpenses();
-    }
-
-    function clearExpenses() {
-      if (expenses.length === 0) return;
-      expenses = [];
-      saveCloudState();
-      renderExpenses();
-      showToast('ล้างรายการบันทึกทั้งหมดแล้ว');
-    }
-
     // ==================== FOOD LIST RENDERING ====================
     function copyKeyword(text) {
       const tempInput = document.createElement('input');
@@ -2174,83 +1745,9 @@
       loadLocalState();
       setDocLang(docLang);
       renderWalletChecklist();
-      renderExpenses();
       filterFood('all');
-      renderOutfits();
       lucide.createIcons();
     });
-  </script>
-
-  <!-- Firebase Cloud Sync Module (Real-time shared state between 2 phones) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    async function initCloudSync() {
-      try {
-        if (typeof __firebase_config === 'undefined') return;
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        const user = auth.currentUser;
-        if (!user) return;
-
-        let unsubscribe = null;
-
-        const subscribeRoom = (roomCode) => {
-          if (unsubscribe) unsubscribe();
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'trip_companion_rooms', roomCode);
-          unsubscribe = onSnapshot(docRef, (snap) => {
-            if (snap.exists()) {
-              const data = snap.data();
-              if (data.checkedWallets) {
-                checkedWallets = data.checkedWallets;
-                renderWalletChecklist();
-              }
-              if (data.checkedOutfits) {
-                checkedOutfits = data.checkedOutfits;
-                renderOutfits();
-              }
-              if (Array.isArray(data.expenses)) {
-                expenses = data.expenses;
-                renderExpenses();
-              }
-              saveLocalState();
-            } else if (Object.keys(checkedWallets).length > 0 || Object.keys(checkedOutfits).length > 0 || expenses.length > 0) {
-              saveCloudState();
-            }
-          }, (error) => {
-            console.error('Snapshot listener error:', error);
-          });
-        };
-
-        firestoreApi = {
-          subscribeRoom,
-          save: async (payload) => {
-            if (!auth.currentUser) return;
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'trip_companion_rooms', currentRoomCode);
-            await setDoc(docRef, payload, { merge: true });
-          }
-        };
-
-        syncReady = true;
-        subscribeRoom(currentRoomCode);
-      } catch (e) {
-        console.error('Firebase init failed:', e);
-      }
-    }
-
-    initCloudSync();
   </script>
 </body>
 </html>
